@@ -1,4 +1,4 @@
-import { taskInput, tasks, updateUI } from "./handler.js"
+import { taskInput, tasks, updateUI, saveTasks} from "./handler.js"
 
 // DOM Selections
 const taskList = document.querySelector('#taskList')
@@ -40,8 +40,11 @@ taskList.addEventListener('click', (event) => {
     tasks[index].isCompleted = !tasks[index].isCompleted
 
     taskList.dispatchEvent(new Event('change', { bubbles: true }))
+    console.log(tasks)
 
     updateUI()
+    saveTasks()
+    
 
 })
 

@@ -1,19 +1,25 @@
-import { taskList } from "./interact.js";
+// import { taskList } from "./interact.js";
 
+const taskList = document.querySelector('#taskList')
 const taskUL = document.querySelector("#taskList");
 const taskInput = document.querySelector("#textAreaInput");
 const completedElement = document.querySelector("#completed-tasks");
 const totalElement = document.querySelector("#total-tasks");
 const clearBtn = document.querySelector("#clearAllBtn");
 
-let tasks = [];
+
+let tasks = getTasks();
+
 let numberOfTasks = tasks.length;
 let numberOfCompletedTasks = taskUL.querySelectorAll(
   'input[type="checkbox"]:checked',
 ).length;
 
-console.log(numberOfCompletedTasks);
-console.log(numberOfTasks);
+console.log(tasks)
+updateUI()
+
+// console.log(numberOfCompletedTasks);
+// console.log(numberOfTasks);
 
 totalElement.textContent = numberOfTasks;
 completedElement.textContent = numberOfCompletedTasks;
@@ -41,6 +47,7 @@ taskInput.addEventListener("keyup", (event) => {
     //Create an element
     //Attach it to the UI
     updateUI();
+    saveTasks()
 
     // console.log(tasks)
   }
@@ -101,8 +108,6 @@ function createTask(task, index) {
               </svg>
             </button>
           </li>
-      
-      
       `;
 
     //Delete Task
@@ -202,6 +207,33 @@ function deleteTask(index) {
   });
 
   updateUI();
+  saveTasks()
+}
+
+
+//Save Tasks with localStorage API
+function saveTasks(){
+
+  //tasks array and put it inside localStorage
+  const arrayString = JSON.stringify(tasks)
+  localStorage.setItem('tasks', arrayString)
+}
+
+
+function getTasks(){
+
+  //get items from localStorage
+  const arrayString = localStorage.getItem('tasks')
+
+  // convert from string to array
+  try {
+    const parsedArray = JSON.parse(arrayString)
+    return parsedArray
+
+  } catch {
+      return []
+  }
+
 }
 
 // Clear All Button functionality
@@ -222,7 +254,10 @@ clearBtn.addEventListener("click", () => {
   setTimeout(() => {
     tasks = [];
     updateUI();
+    saveTasks()
   }, totalTime);
+
+  saveTasks()
 });
 
-export { taskInput, tasks, updateUI };
+export { taskInput, tasks, updateUI, saveTasks };
